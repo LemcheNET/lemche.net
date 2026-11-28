@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valdemar Lemche</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="description" content="Valdemar Lemche: outside-in architecture for large enterprises. Operating models, processes, platforms, and culture that scale from the customer in.">
+<style>
+  :root {
+    --bg: #f7f7f5; --fg: #1c1d1f; --muted: #5d6066; --card: #ffffff; --line: #e3e3df;
+    --accent: #3b6fd8; --accent-fg: #ffffff; --radius: 16px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #16171a; --fg: #ececec; --muted: #a2a5ab; --card: #1f2024; --line: #2d2f34;
+            --accent: #7aa2f7; --accent-fg: #0d1117; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 17px/1.65 system-ui, -apple-system, "Segoe UI", "Noto Sans", Ubuntu, sans-serif; }
+  a { color: var(--accent); }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+  header { padding: 72px 0 36px; display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: center; }
+  .portrait { width: 168px; height: 168px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); }
+  @media (max-width: 640px) { header { grid-template-columns: 1fr; padding-top: 48px; } .portrait { width: 112px; height: 112px; order: -1; } }
+  .eyebrow img { vertical-align: -6px; margin-right: 10px; }
+  .eyebrow { color: var(--muted); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: 13px; margin: 0 0 12px; }
+  h1 { font-size: clamp(32px, 5vw, 46px); line-height: 1.12; letter-spacing: -0.02em; margin: 0 0 18px; max-width: 18em; }
+  .lede { color: var(--muted); font-size: 19px; margin: 0; max-width: 38em; }
+  h2 { font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 56px 0 16px; }
+  section p { margin: 0 0 14px; max-width: 40em; }
+
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 560px) { .cards { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px;
+          display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: inherit; }
+  a.card:hover { border-color: var(--accent); }
+  .card h3 { margin: 0; font-size: 20px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
+  .card .more.muted { color: var(--muted); font-weight: 500; }
+  .card .more { margin-top: auto; padding-top: 6px; color: var(--accent); font-weight: 600; font-size: 15px; }
+  .card.flagship { grid-column: 1 / -1; }
+
+  .principles { display: grid; gap: 14px; padding: 0; margin: 0; list-style: none; }
+  .principles li { border-left: 3px solid var(--accent); padding: 2px 0 2px 16px; max-width: 40em; }
+  .principles strong { display: block; }
+  .principles span { color: var(--muted); font-size: 15.5px; }
+
+  .timeline { display: grid; grid-template-columns: 9.5em 1fr; gap: 10px 20px; margin: 0; }
+  .timeline dt { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 15px; padding-top: 2px; }
+  .timeline dd { margin: 0; }
+  .timeline dd span { color: var(--muted); font-size: 15.5px; }
+  @media (max-width: 560px) { .timeline { grid-template-columns: 1fr; gap: 2px; } .timeline dd { margin-bottom: 12px; } }
+
+  footer { border-top: 1px solid var(--line); margin-top: 64px; padding: 26px 0 44px; color: var(--muted); font-size: 14px; }
+  footer p { margin: 6px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+    <p class="eyebrow"><img src="assets/lemchenet-mark.svg" alt="" width="22" height="22">Valdemar Lemche</p>
+    <h1>Scale from the customer in.</h1>
+    <p class="lede">Most large organisations scale from the inside out: more approval boards, more platforms, more
+      process. I work the other way round. Start from the journey the customer actually takes, and the teams that
+      serve them. Then shape the operating model, the processes, and the platform so that the compliant path is also
+      the fastest path.</p>
+    </div>
+    <img class="portrait" src="assets/valdemar.webp" alt="Portrait of Valdemar Lemche" width="168" height="168">
+  </header>
+
+  <section>
+    <h2>What I'm working on</h2>
+    <div class="cards">
+      <div class="card flagship">
+        <h3>Sovereign AI Workstation</h3>
+        <p>The same principles at desk scale. A bare-metal AMD workstation that runs private and bulk AI work
+          locally, and uses frontier cloud models on purpose, behind a redaction and tokenization boundary. Hardware topology, a private CA and mTLS mesh,
+          rootless containers, a local AI gateway, and a critical review of all of it.</p>
+        <span class="more muted">Write-up in progress</span>
+      </div>
+      <a class="card" href="https://products.lemche.net">
+        <h3>Open-source tools</h3>
+        <p>Small tools for the Linux desktop that came out of the same work: microphone indicator, Microsoft 365 as
+          native windows, time tracking, passkeys.</p>
+        <span class="more">products.lemche.net →</span>
+      </a>
+      <a class="card" href="https://valdemar.lemche.net">
+        <h3>Blog</h3>
+        <p>Notes on what I build, what broke, and what I would do differently.</p>
+        <span class="more">valdemar.lemche.net →</span>
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <h2>How I work</h2>
+    <ul class="principles">
+      <li><strong>Start from the customer's journey.</strong>
+        <span>Organisations build a complete vocabulary for what they supply, and often none for whether the customer
+          got it. Service levels, priorities, and platform features should follow from the journeys people actually
+          take.</span></li>
+      <li><strong>Scale is a process and culture problem before it is an infrastructure problem.</strong>
+        <span>Most delivery time is spent waiting: for approvals, handovers, and decisions. New infrastructure does not
+          fix a queue.</span></li>
+      <li><strong>Guardrails, not gatekeepers.</strong>
+        <span>Policy-as-code and pre-approved patterns let teams move fast and stay compliant. A review board that
+          meets every two weeks does neither.</span></li>
+      <li><strong>One process, one system.</strong>
+        <span>For each capability, one way of doing it and one system of record. Convergence is a property of the
+          whole estate, so it has to be measured across it, not inspected one design at a time.</span></li>
+      <li><strong>Measure, don't assert.</strong>
+        <span>Lead time, flow, and error budgets over opinions. Unverified claims are labelled as such.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>About</h2>
+    <p>I have worked in IT for more than 25 years, starting as a Unix administrator and moving through consulting
+      into enterprise architecture. Over that time the hard part has moved from technology to processes and
+      culture.</p>
+    <p>Today I am Head of Infrastructure Architecture at the world's largest freight forwarder, a global transport and
+      logistics company of around 160,000 people, where I am responsible for the target architecture across
+      cloud, data centre, network, security, and platform domains, and for the move to platform teams and self-service
+      that goes with it. Before that I spent eight years building its
+      Hybrid Computing Platform, from DevOps tooling and a global single sign-on service to the platform's solution
+      architecture.</p>
+    <p>For twelve years before that I was a customer-facing consultant and IT architect at IBM Denmark. Every
+      engagement started with the customer's own process, not with the product. The work moved
+      from learning platforms to collaboration and security integration, such as reverse proxies, directory services,
+      and single sign-on, and ended in fully automated deployment of middleware and security products.</p>
+    <p>The common thread: start from what the people using the system need, automate the platform, put the controls
+      in it, and make the right way the easy way.</p>
+
+    <dl class="timeline">
+      <dt>2018 – present</dt>
+      <dd>DSV<br><span>Head of Infrastructure Architecture · Solution Manager · Lead Solution Architect · DevOps Manager</span></dd>
+      <dt>2006 – 2018</dt>
+      <dd>IBM Denmark<br><span>Senior IT Specialist and IT Architect, customer-facing consulting</span></dd>
+      <dt>2001 – 2006</dt>
+      <dd>Internet Gold, Israel · Hvidovre Hospital<br><span>Unix system administration: mail for 400,000+ customers, DNS for 40,000+ domains</span></dd>
+      <dt>1996 – 2001</dt>
+      <dd>ISPs and education<br><span>Linux and Windows servers, networks, and support</span></dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Get in touch</h2>
+    <p>If you are working on how a large organisation delivers: operating models, platform governance, or getting
+      approvals out of the critical path, I am happy to compare notes. Write to <a href="mailto:valdemar@lemche.net">valdemar@lemche.net</a>.</p>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p><a href="https://www.linkedin.com/in/atterdag">LinkedIn</a> · <a href="https://github.com/LemcheNET">GitHub</a> ·
+      <a href="https://valdemar.lemche.net">Blog</a> · <a href="https://products.lemche.net">Products</a></p>
+    <p>Views on this site are my own and not those of my employer.</p>
+  </div>
+</footer>
+</body>
+</html>
